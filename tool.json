@@ -2,7 +2,7 @@
   "id": "starlisten",
   "title": "Star Listen",
   "description": "Search Breakthrough Listen observations by target and telescope, explore radio events and compare light-travel times.",
-  "category": "science",
+  "category": "field-kit",
   "tags": [
     "astronomy",
     "SETI",
@@ -10,7 +10,7 @@
     "radio",
     "stars"
   ],
-  "icon": "globe",
+  "icon": "sparkles",
   "url": "/starlisten/",
   "source": "https://github.com/jsdyer/starlisten",
   "hosting": "project",
