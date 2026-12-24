@@ -4,7 +4,7 @@ from pathlib import Path
 class Evidence(unittest.TestCase):
     def test_edition(self):
         path=Path('web/data')
-        self.assertEqual(json.loads(Path('config/edition.json').read_text())['reviewed'],'2026-12-22')
+        self.assertEqual(json.loads(Path('config/edition.json').read_text())['reviewed'],'2026-12-23')
         d=json.loads((path/'targets.json').read_text())
         self.assertEqual(len(set(r['name'] for r in d)),1320)
         self.assertEqual(sum(len(r['obs']) for r in d),3033)

@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en-CA">
 <head>
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
@@ -19,7 +20,7 @@
 <p class="intro">Search the pointing logs of two radio telescopes. Pick a target, see when it was observed and estimate how long a reply would take.</p>
 {{COMMITMENTS}}</div>
 <div class="visual"><div class="skybox"><canvas id="sky" width="900" height="390" aria-label="Equatorial sky chart using the first coordinates recorded for each target label"></canvas>
-<div id="skylabel">First recorded positions · Right ascension, 24h to 0h</div></div></div>
+<p class="skyhelp">Tap the nearest dot to explore it, or search below.</p><div id="skylabel">First recorded positions · Right ascension, 24h to 0h</div></div></div>
 </div>
 <section aria-label="Explorer" id="explore">
 <div class="filters">
@@ -28,7 +29,7 @@
 <label>Group records<select id="more"></select></label>
 <button id="reset">Reset</button>
 </div>
-<div class="picks"><b>Try</b><button data-id="ProxCen">Proxima Centauri</button><button data-id="AlphaCen">Alpha Centauri</button><button data-id="GJ699">GJ 699</button><button data-id="HIP3092">HIP 3092</button><button id="random">Surprise me</button></div>
+<div class="picks"><b>Try</b><button data-id="ProxCen">Proxima Centauri</button><button data-id="AlphaCen">Alpha Centauri</button><button data-id="GJ699">GJ 699</button><button data-id="HIP3092">HIP 3092</button><button data-id="HIP105932">64 event groups</button><button id="random">Surprise me</button></div>
 <div class="desk">
 <div class="catalog"><div class="status"><span id="status" role="status">Loading records…</span><button id="export">CSV ↓</button></div>
 <div id="items" aria-label="Matches" role="region"></div></div>
@@ -37,8 +38,9 @@
 </section>
 <noscript>Enable JavaScript to filter the records or use the source links.</noscript>
 <section class="sources"><h2>Reading the records</h2><p>The <a href="https://seti.berkeley.edu/listen2019/">2019 release</a> describes an analysis of 1,327 nearby stars. This viewer follows the <a href="https://seti.berkeley.edu/listen2019/listen2019_tables.pdf">three supplementary tables</a> as printed. They contain 3,033 rows and 1,320 distinct target strings, including repeated pointings and other objects. A label is not a unique star.</p>
-<p>Each <a href="https://seti.berkeley.edu/listen2019/opendata.html">event CSV</a> row is a group. The 6,154 groups were matched by receiver and target label, removing the Parkes suffix _S. Times are UTC dates derived from modified Julian dates. The map uses first listed positions, with north up. It shows all labels, highlighting the selected one. Filters restrict the matching targets and the detail panel.</p>
-<p><strong>Zero surviving candidates.</strong> The <a href="https://arxiv.org/abs/1906.07750">authors</a> excluded events consistent with terrestrial interference. Groups here are intermediate records. A missing group means no match in these files.</p><p>Reviewed December 22, 2026. Searches and filters run in your browser. Only the selected record’s public identifier is added to the page link. External links open the named providers.</p></section>
+<p>Each <a href="https://seti.berkeley.edu/listen2019/opendata.html">event CSV</a> row is a group. The 6,154 groups were matched by receiver and target label, removing the Parkes suffix _S. Times are UTC dates derived from modified Julian dates. The map uses first listed positions, with north up. Bright dots match the current filters. The gold ring follows the selection. The chart counts groups by their middle frequency, including each lower edge and the final upper edge. Filters restrict the matching targets and the detail panel.</p>
+<p><strong>Zero surviving candidates.</strong> The <a href="https://arxiv.org/abs/1906.07750">authors</a> excluded events consistent with terrestrial interference. Groups here are intermediate records. A missing group means no match in these files.</p><p>Reviewed December 23, 2026. Searches and filters run in your browser. Only the selected record’s public identifier is added to the page link. External links open the named providers.</p></section>
+<div class="other-tools"><strong>Keep exploring</strong><a href="https://coolcode.ca/sparecycles/">Compare pulsar signals ↗</a><a href="https://coolcode.ca/skyarchive/">Explore telescope images ↗</a></div>
 </main>
 <footer><a href="{{SOURCE_URL}}">Code and data ↗</a> {{ISSUE_LINK}}</footer>
 </body>

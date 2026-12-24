@@ -1,5 +1,5 @@
 import {explorer,el,link,$} from './ui.mjs'
-import {day,norm,roundTrip,degrees,observations,events} from './model.mjs'
+import {day,norm,roundTrip,degrees,observations,events,nearest,histogram} from './model.mjs'
 const [data,aliases]=await Promise.all(['targets','aliases'].map(f=>fetch('./data/'+f+'.json').then(r=>r.json())))
 const labels=['All receivers','Green Bank · L','Green Bank · S','Parkes · 10 cm']
 const url='https://seti.berkeley.edu/listen2019/'
@@ -11,6 +11,21 @@ for(const r of data){
  r.x=24+(24-degrees(r.obs[0][2]))*35.5
  r.y=17+(90-degrees(r.obs[0][3]))*1.83
 }
+const sky=$('sky')
+let pool=data
+function fromPoint(event){
+ const box=sky.getBoundingClientRect()
+ return nearest(pool,(event.clientX-box.left)*sky.width/box.width,(event.clientY-box.top)*sky.height/box.height)
+}
+sky.addEventListener('pointermove',e=>{
+ const a=fromPoint(e)
+ if(a)sky.title=a.label+' · '+a.name
+})
+sky.addEventListener('click',e=>{
+ const a=fromPoint(e)
+ if(a)document.dispatchEvent(new CustomEvent('mapselect',{detail:a.id}))
+})
+document.addEventListener('selectionempty',()=>map(null))
 function map(r){
  const c=$('sky').getContext('2d')
  c.clearRect(0,0,900,390)
@@ -19,9 +34,42 @@ function map(r){
  for(let i=0;i<9;i++)c.fillRect(24+106.5*i,17,1,330)
  c.fillStyle='#a3c4ea';c.font='21px monospace';c.textAlign='center'
  for(let i=0;i<5;i++)c.fillText(24-i*6+'h',33+208*i,378)
- for(const a of data){c.fillStyle='#ceeaffac';c.fillRect(a.x,a.y,3,3)}
+ for(const a of data){c.fillStyle='#758aad65';c.fillRect(a.x,a.y,2,2)}
+ for(const a of pool){c.fillStyle='#a6f7fc';c.fillRect(a.x,a.y,3,3)}
+ if(!r){$('skylabel').textContent='No matching sky positions. Reset to explore all targets.';return}
  c.strokeStyle='#ffda94';c.lineWidth=3;c.beginPath();c.arc(r.x,r.y,14,0,2*Math.PI);c.stroke()
  $('skylabel').textContent='◯ '+r.name+' · Right ascension 24h → 0h · North up'
+}
+function frequencies(section,g,log){
+ const bins=histogram(g)
+ const max=Math.max(...bins.map(b=>b.rows.length))
+ const chart=el('div',null,'spectrum'), info=el('div',null,'readout')
+ info.setAttribute('role','status')
+ const reset=el('button','All groups','allgroups')
+ function show(row){
+  const rows=row?row.rows:g
+  for(const b of chart.children)b.setAttribute('aria-pressed',String(b.bin===row))
+  info.textContent=(row?row.lo+'–'+row.hi+' MHz · ':'All frequencies · ')+rows.length+' of '+g.length+' groups'
+  reset.hidden=!row
+  log.replaceChildren()
+  for(const [i,mhz,n] of rows)log.append(el('div','#'+i+' · '+mhz.toFixed(4)+' MHz · '+n+' event'+(n===1?'':'s')))
+  log.scrollTop=0
+ }
+ reset.onclick=()=>show(null)
+ for(const [i,bin] of bins.entries()){
+   const b=el('button'),fill=el('span')
+   b.bin=bin
+   b.title=bin.lo+' to '+bin.hi+' MHz · '+bin.rows.length+' groups'
+   b.setAttribute('aria-label',b.title);b.disabled=!bin.rows.length
+   fill.style.height=76*bin.rows.length/max+'px'
+   b.append(el('small',bin.rows.length||''),fill)
+   b.onclick=()=>show(bin)
+   chart.append(b)
+ }
+ const axis=el('div',null,'axis')
+ axis.append(el('span',bins[0].lo+' MHz'),el('span',bins.at(-1).hi+' MHz'))
+ section.append(el('p','Pick a bar to see the source rows at those middle frequencies. Each group counts once.'),chart,axis,info,reset)
+ show(null)
 }
 function render(box,r){
  map(r)
@@ -34,9 +82,15 @@ function render(box,r){
  box.append(stats,el('p',day(obs[0][1])+' UTC · First listed pointing in this selection · RA '+obs[0][2]+' / Dec '+obs[0][3]))
  if(pc){
   const d=el('div',null,'journey'),l=el('label','Send a hypothetical radio message'),input=el('input'),p=el('p')
-  input.type='range';input.min=1950;input.max=2100;input.value=2026
+  input.type='range';input.min=1950;input.max=2100
+  const y=Number(new URLSearchParams(location.hash.slice(1)).get('year'))
+  input.value=Number.isInteger(y)&&y>=1950&&y<=2100?y:2026
   const refresh=()=>{p.textContent='Sent at the start of '+input.value+' → earliest reply around '+Math.floor(+input.value+roundTrip(pc))+' · '+roundTrip(pc).toFixed(1)+' years round trip.'}
-  l.append(input);input.oninput=refresh;refresh()
+  l.append(input);input.oninput=()=>{
+    const params=new URLSearchParams(location.hash.slice(1))
+    params.set('year',input.value);history.replaceState(null,'','#'+params)
+    refresh()
+  };refresh()
   d.append(l,p,el('small','Assumes an immediate reply at light speed. Distance in parsecs × 3.26156 × 2. No transmission is implied.'))
   box.append(d)
  }
@@ -45,7 +99,7 @@ function render(box,r){
   const section=el('details'),g=r.groups[b]||[]
   section.append(el('summary',labels[b]+' · '+g.length+' groups'))
   const log=el('div',null,'log')
-  for(const [i,mhz,n] of g)log.append(el('div','#'+i+' · '+mhz.toFixed(4)+' MHz · '+n+' event'+(n===1?'':'s')))
+  if(g.length){frequencies(section,g,log);section.open=true}
   section.append(log,link('Original group CSV',url+files[b]+'2019_events.csv'))
   box.append(section)
  }
@@ -60,7 +114,10 @@ function render(box,r){
 }
 explorer({data,defaultId:'ProxCen',filters:labels.map((s,i)=>[i||'',s]),extra:[['','All labels'],['yes','Has groups'],['no','No groups']],
  match:(r,q,b,g)=>r.key.includes(norm(q))&&observations(r,b).length&&(!g||Boolean(events(r,b).length)===(g==='yes')),
- describe:r=>[r.label,r.name+' · '+observations(r,band()).length+' rows · '+events(r,band()).length+' groups'],
- summary:rows=>rows.length.toLocaleString('en-CA')+' target labels',render,
+ describe:r=>{
+   const n=observations(r,band()).length, m=events(r,band()).length
+   return [r.label,(r.name===r.label?'':r.name+' · ')+n+(n===1?' row · ':' rows · ')+m+(m===1?' group':' groups')]
+ },
+ summary:rows=>{pool=rows;return rows.length.toLocaleString('en-CA')+(rows.length===1?' target label':' target labels')},render,
  columns:['target','name','selected_receiver','observation_rows','event_groups'],file:'star-listen',
  values:r=>[r.id,r.label,labels[+band()],observations(r,band()).length,events(r,band()).length]})

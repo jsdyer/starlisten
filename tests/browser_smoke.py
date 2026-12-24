@@ -39,6 +39,16 @@ with sync_playwright() as pl:
         page.locator('input[type=range]').press('ArrowRight')
         assert '2027' in page.inner_text('.journey')
         fits()
+        page.reload()
+        page.wait_for_selector('#ready',state='attached')
+        assert '2027' in page.inner_text('.journey')
+        page.locator('[data-id="HIP105932"]').click()
+        page.locator('.spectrum button:enabled').first.click()
+        assert 'MHz' in page.locator('.readout').first.inner_text()
+        page.locator('.allgroups:visible').first.click()
+        page.click('#sky')
+        assert 'record=' in page.url
+        fits()
         assert not errors,errors
         page.close()
     browser.close()

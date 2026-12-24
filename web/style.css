@@ -48,3 +48,24 @@ canvas{width:100%;display:block}#skylabel{text-align:center;font-size:.78rem;col
 .log{overflow:auto;max-height:255px}
 .log div{font-size:.9rem;border-bottom:1px solid var(--edge);padding:10px 0}
 .log small{display:block}.journey p{color:var(--ink)}
+
+.other-tools,.shareLine{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem 1.2rem;margin:1.1rem 0;font-size:.9rem}
+.other-tools{border-top:1px solid var(--edge,#c2d1cf);padding:1.3rem 0}
+.shareLine button{padding:7px 11px;font-size:.86rem}
+.shareLine input{flex-basis:100%;font-size:.82rem;padding:7px}
+.shareLine [role=status]{font-size:.8rem}
+[hidden]{display:none!important}
+:focus-visible{outline-offset:2px}
+@media(max-width:700px){#items{max-height:195px}.picks button{min-height:40px}.filters button{height:40px!important}.shareLine{gap:.5rem}}
+
+#sky{cursor:crosshair;touch-action:manipulation}
+.skyhelp{font-size:.83rem;text-align:center;color:var(--link)}
+.spectrum{display:flex;gap:3px;align-items:stretch;border-bottom:1px solid var(--edge)}
+.spectrum button{flex:1;display:flex;flex-direction:column;justify-content:flex-end;background:transparent;min-width:0;padding:0;border:none;border-radius:3px}
+.spectrum span{background:#73ddd5;width:100%;border-radius:4px 4px 0 0}
+.spectrum button:hover span,.spectrum button[aria-pressed=true] span{background:#ffda94}
+.spectrum button:disabled{cursor:default;background:#22334c}
+.spectrum small{margin:0 auto 2px}.axis{display:flex;justify-content:space-between;color:var(--muted);font:.82rem monospace;padding-top:6px}
+.allgroups{padding:5px 10px;font-size:.87rem;margin:4px 0}
+.readout{font-size:.93rem;margin:10px 0;color:var(--link)}
+details .log{margin:6px 0 12px;max-height:155px}

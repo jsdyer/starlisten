@@ -1,14 +1,18 @@
 {
   "id": "starlisten",
   "title": "Star Listen",
-  "description": "Search Breakthrough Listen observations by target and telescope, explore radio events and compare light-travel times.",
+  "description": "Pick a target on the radio sky. Explore telescope pointings, event frequencies and the travel time of a hypothetical reply.",
   "category": "field-kit",
   "tags": [
     "astronomy",
     "SETI",
     "telescope",
     "radio",
-    "stars"
+    "stars",
+    "Milky Way",
+    "Parkes",
+    "Green Bank",
+    "Proxima Centauri"
   ],
   "icon": "sparkles",
   "url": "/starlisten/",

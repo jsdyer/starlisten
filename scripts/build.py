@@ -84,8 +84,8 @@ def render_page(page, tool, asset_prefix):
     site_markup = {
         "{{COMMITMENTS}}": ('<p data-coolcode-commitments><small>No CoolCode account · No ads · '
                             '<a href="https://coolcode.ca/about/#our-commitments">How CoolCode works</a></small></p>'),
-        "{{VISIT_COUNTER}}": '',
-        "{{ISSUE_LINK}}": f'<a href="https://github.com/jsdyer/{slug}/issues" referrerpolicy="no-referrer">Report an issue</a>',
+        "{{VISIT_COUNTER}}": '<script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>',
+        "{{ISSUE_LINK}}": f'<a href="https://coolcode.ca/report/?tool={slug}" referrerpolicy="no-referrer">Report an issue</a>',
     }
     for placeholder, markup in site_markup.items():
         if placeholder not in page:

@@ -1,3 +1,4 @@
+import {shareLine} from './share.mjs'
 export const $=id=>document.getElementById(id)
 export function el(tag,txt,cls){
  const x=document.createElement(tag)
@@ -17,12 +18,20 @@ export function explorer({data,filters,extra,defaultId,match,summary,describe,re
  const q=$('q'), f=$('filter'),g=$('more'),detail=$('detail'),items=$('items')
  let selected,shown
  options(f,filters);options(g,extra)
+ document.addEventListener('mapselect',e=>{
+   const row=shown.find(a=>a.id===e.detail)
+   if(!row)return
+   show(row,true)
+   const button=items.children[shown.indexOf(row)]
+   items.scrollTop=Math.max(0,button.offsetTop-items.offsetTop-3)
+ })
  const hash=()=>new URLSearchParams(location.hash.slice(1)).get('record')
  const show=(row,go=false)=>{
    selected=row
    detail.replaceChildren()
    items.querySelector('[aria-current=true]')?.removeAttribute('aria-current')
    if(!row){
+     document.dispatchEvent(new CustomEvent('selectionempty'))
      detail.append(el('h2','No matches'),el('p','Try a shorter search or reset the filters.'))
      history.replaceState(null,'',location.pathname)
      return
@@ -30,12 +39,17 @@ export function explorer({data,filters,extra,defaultId,match,summary,describe,re
    const index=shown.indexOf(row)
    const b=items.children[index]
    b.setAttribute('aria-current','true')
-   if(!go)items.scrollTop=Math.max(0,b.offsetTop-items.offsetTop-50)
+   if(!go)items.scrollTop=Math.max(0,b.offsetTop-items.offsetTop-3)
+   const params=new URLSearchParams({record:row.id})
+   if(f.value)params.set('band',f.value)
+   const prior=new URLSearchParams(location.hash.slice(1))
+   if(prior.get('record')===row.id&&/^\d{4}$/.test(prior.get('year')||''))params.set('year',prior.get('year'))
+   history.replaceState(null,'','#'+params)
    render(detail,row)
+   shareLine(detail,()=>location.href)
    const back=el('button','↑ Back to search','back')
    back.onclick=()=>q.focus()
    detail.append(back)
-   history.replaceState(null,'','#record='+encodeURIComponent(row.id))
    if(go&&matchMedia('(max-width:700px)').matches){
      detail.focus({preventScroll:true});detail.scrollIntoView({block:'start'})
    }
@@ -51,7 +65,9 @@ export function explorer({data,filters,extra,defaultId,match,summary,describe,re
      item.append(el('small',b));item.onclick=()=>show(row,true)
      return item
    }))
-   show(shown.find(r=>r.id===id)||shown[0],go)
+   const wanted=id && shown.find(r=>r.id===id)
+   show(wanted || shown[0],go)
+   if(id&&!wanted) $('status').textContent='Unknown record. Showing available matches.'
  }
  function reset(id,go=false){
    q.value='';f.selectedIndex=g.selectedIndex=0;refresh(id,go)
@@ -71,7 +87,13 @@ export function explorer({data,filters,extra,defaultId,match,summary,describe,re
    const a=el('a');a.download=file+'.csv';a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.click()
    setTimeout(()=>URL.revokeObjectURL(a.href),2000)
  }
- window.addEventListener('hashchange',()=>reset(hash()||defaultId))
- reset(hash()||defaultId)
+ function openLink(){
+   q.value='';f.selectedIndex=g.selectedIndex=0
+   const b=new URLSearchParams(location.hash.slice(1)).get('band')
+   if(['1','2','3'].includes(b))f.value=b
+   refresh(hash()||defaultId)
+ }
+ window.addEventListener('hashchange',openLink)
+ openLink()
  const marker=el('span');marker.id='ready';document.body.append(marker)
 }
