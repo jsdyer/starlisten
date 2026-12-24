@@ -6,9 +6,14 @@ Search Breakthrough Listen observations by target and telescope, explore radio e
 
 <!-- coolcode:guide -->
 Select ProxCen for 24 Parkes entries. At 1.3 parsecs, an immediate reply takes about 8.5 years for the round trip. Try GJ699 to compare event groups with pointings. The paper reports zero candidates after interference screening.
-Pick HIP105932 to see 64 groups. Choose a frequency bar to open the original group numbers. Use the map or keyboard-accessible list to switch positions.\n<!-- /coolcode:guide -->
+Pick HIP105932 to see 64 groups. Choose a frequency bar to open the original group numbers. Use the map or keyboard-accessible list to switch positions.
+<!-- /coolcode:guide -->
 
-## Reading the chart\n\nThe map picks the nearest filtered point in projected display coordinates. Frequency bars count event groups, once per CSV row, by FreqMid in MHz. Each bin starts at its lower edge and omits its upper edge, except for the final inclusive bin. Record links include the receiver and any chosen transmission year. The frequency selection is temporary.\n\n## Data and methods
+## Reading the chart
+
+The map picks the nearest filtered point in projected display coordinates. Frequency bars count event groups, once per CSV row, by FreqMid in MHz. Each bin starts at its lower edge and omits its upper edge, except for the final inclusive bin. Record links include the receiver and any chosen transmission year. The frequency selection is temporary.
+
+## Data and methods
 
 Breakthrough Listen 2019 observation tables and event group files. Target labels can include calibrators and objects other than stars. This is a fixed edition. Source pages can change independently.
 
