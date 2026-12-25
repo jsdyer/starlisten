@@ -2,12 +2,18 @@
 
 [Open Star Listen](https://coolcode.ca/starlisten/) · [Browse the data](web/data/)
 
-Search Breakthrough Listen observations by target and telescope, explore radio events and compare light-travel times.
+Could a radio message sent at birth get a reply by your 50th birthday? Play Birthday radio with the distances from Breakthrough Listen, or search the original pointing logs and event groups.
 
 <!-- coolcode:guide -->
-Select ProxCen for 24 Parkes entries. At 1.3 parsecs, an immediate reply takes about 8.5 years for the round trip. Try GJ699 to compare event groups with pointings. The paper reports zero candidates after interference screening.
-Pick HIP105932 to see 64 groups. Choose a frequency bar to open the original group numbers. Use the map or keyboard-accessible list to switch positions.
+Try Vega at age 50, then move the slider ahead one year. The simulated reply crosses between birthdays. Open the timing list to see which targets could have replied. In Telescope logs, pick HIP105932 for 64 event groups and select a bar to inspect the original rows. The study found zero candidates after screening.
 <!-- /coolcode:guide -->
+
+## Birthday radio
+
+- [Try Vega](https://coolcode.ca/starlisten/#radio=50&target=HIP91262&view=play) or [open the answer](https://coolcode.ca/starlisten/#radio=50&target=HIP91262&view=answer). The HIP91262 entry on [Table 2, page 35](https://seti.berkeley.edu/listen2019/listen2019_tables.pdf#page=35) gives 7.75 parsecs. The calculation gives 25.27709 years each way, or 50.55418 years for the round trip.
+- [Try Proxima at age 10](https://coolcode.ca/starlisten/#radio=10&target=ProxCen&view=play). Compare the journey with [its 24 Parkes entries](https://coolcode.ca/starlisten/#record=ProxCen). The chart uses distances only. Pointing and event counts have no effect on travel.
+- We use the first positive distance for each exact target label. Observations with a distance agree within each label. The simulation covers 1,284 labels. The other 36 are still searchable in Telescope logs. At age 50 a signal could have reached 375 labels, including 95 with time for a reply. The list splits these into replies home, replies in transit and messages still outbound.
+- Assume light speed both ways, fixed distances and a reply with no delay. The arrows show elapsed travel on each leg. Comparisons use unrounded times and include arrivals on the selected birthday. The illustration has no angular or size scale. No signal is transmitted and no reply is implied by the observations.
 
 ## Reading the chart
 
@@ -23,9 +29,11 @@ To reproduce the fixed edition, download [listen2019_tables.pdf](https://seti.be
 
 ## Using a shared link
 
-Copy link to selection preserves the public record without search text. The standard CoolCode header provides site search, aggregate visit counts by tool ID and the report form. No search text or account information is required. This edition has no scheduled downloads. Updates follow editorial review.
+Copy link saves the simulated age in whole years, target label and play or answer view in the URL fragment. No birth date or guess is requested for sharing. Telescope logs retain their own links with the record label, optional receiver and sending year. Search text stays in the browser. The standard CoolCode header provides site search, aggregate visit counts by tool ID and the report form. No search text or account information is required. This edition has no scheduled downloads. Updates follow editorial review.
 
 ## Expand or customize
+
+Edit `web/data/radio.json` to choose the default label, start age, maximum age (a whole number up to 999) and the featured labels used by Next target. Use exact labels with a distance. These defaults do not limit the destination menu or timing list.
 
 Edit the data under `web/data/` and check each source against its original record. Retain the prior edition in Git. For a new edition, revise `config/edition.json`, the visible dates and examples, the scope in `tool.json` and the evidence checks. Update counts only after reconciling changes. Searches run locally in the tab. No account or API key is required. Opening source links contacts the named provider.
 

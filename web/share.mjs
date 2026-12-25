@@ -1,5 +1,5 @@
 // Include only a public record and explicitly selected public comparisons.
-export function shareLine(container, getURL){
+export function shareLine(container, getURL, label='Copy link to selection'){
   const line=document.createElement('div'), button=document.createElement('button')
   const status=document.createElement('span')
   status.setAttribute('role','status')
@@ -7,7 +7,7 @@ export function shareLine(container, getURL){
   manual.readOnly=true
   manual.setAttribute('aria-label','Copy the selected record link')
   manual.hidden=true
-  button.textContent='Copy link to selection'
+  button.textContent=label
   button.onclick=async()=>{
     const next=getURL()
     manual.hidden=true

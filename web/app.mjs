@@ -1,6 +1,18 @@
+import {birthdayRadio} from './radio.mjs'
+import {tripLink} from './radio-model.mjs'
 import {explorer,el,link,$} from './ui.mjs'
 import {day,norm,roundTrip,degrees,observations,events,nearest,histogram} from './model.mjs'
-const [data,aliases]=await Promise.all(['targets','aliases'].map(f=>fetch('./data/'+f+'.json').then(r=>r.json())))
+async function readFile(name) {
+  try {
+    const r=await fetch('./data/'+name+'.json')
+    if(!r.ok)throw Error('Missing '+name)
+    return await r.json()
+  } catch(error) {
+    $('loading').textContent='Telescope data could not load. Try reloading or use the original tables below.'
+    throw error
+  }
+}
+const [data,aliases,config]=await Promise.all(['targets','aliases','radio'].map(readFile))
 const labels=['All receivers','Green Bank · L','Green Bank · S','Parkes · 10 cm']
 const url='https://seti.berkeley.edu/listen2019/'
 const files=['','lband','sband','pks10cm']
@@ -89,9 +101,15 @@ function render(box,r){
   l.append(input);input.oninput=()=>{
     const params=new URLSearchParams(location.hash.slice(1))
     params.set('year',input.value);history.replaceState(null,'','#'+params)
+    $('toSky').href='#'+params
     refresh()
   };refresh()
   d.append(l,p,el('small','Assumes an immediate reply at light speed. Distance in parsecs × 3.26156 × 2. No transmission is implied.'))
+  const simulate=el('a','Try this target in Birthday radio →')
+  simulate.href=tripLink({age:config.age,star:r,answer:false})
+  const trip=el('p')
+  trip.append(simulate)
+  d.append(trip)
   box.append(d)
  }
  box.append(el('h3',groups.length+' groups in the event files'),el('p',groups.length?'The study found zero surviving candidates after screening for interference. See each group’s middle frequency below.':'No matching group in these files. A telescope can observe a target without recording a group.'))
@@ -112,6 +130,7 @@ function render(box,r){
  }
  box.append(log)
 }
+birthdayRadio(data,config,url)
 explorer({data,defaultId:'ProxCen',filters:labels.map((s,i)=>[i||'',s]),extra:[['','All labels'],['yes','Has groups'],['no','No groups']],
  match:(r,q,b,g)=>r.key.includes(norm(q))&&observations(r,b).length&&(!g||Boolean(events(r,b).length)===(g==='yes')),
  describe:r=>{

@@ -1,7 +1,7 @@
 {
   "id": "starlisten",
   "title": "Star Listen",
-  "description": "Pick a target on the radio sky. Explore telescope pointings, event frequencies and the travel time of a hypothetical reply.",
+  "description": "Could a radio reply from Vega reach you by age 50? Send a pretend message at birth, then explore the real telescope logs.",
   "category": "field-kit",
   "tags": [
     "astronomy",
@@ -12,7 +12,11 @@
     "Milky Way",
     "Parkes",
     "Green Bank",
-    "Proxima Centauri"
+    "Proxima Centauri",
+    "Vega",
+    "birthday",
+    "light years",
+    "radio travel time"
   ],
   "icon": "sparkles",
   "url": "/starlisten/",

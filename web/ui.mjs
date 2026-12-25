@@ -33,7 +33,7 @@ export function explorer({data,filters,extra,defaultId,match,summary,describe,re
    if(!row){
      document.dispatchEvent(new CustomEvent('selectionempty'))
      detail.append(el('h2','No matches'),el('p','Try a shorter search or reset the filters.'))
-     history.replaceState(null,'',location.pathname)
+     history.replaceState(null,'','#record=')
      return
    }
    const index=shown.indexOf(row)
@@ -45,6 +45,7 @@ export function explorer({data,filters,extra,defaultId,match,summary,describe,re
    const prior=new URLSearchParams(location.hash.slice(1))
    if(prior.get('record')===row.id&&/^\d{4}$/.test(prior.get('year')||''))params.set('year',prior.get('year'))
    history.replaceState(null,'','#'+params)
+   $('toSky').href='#'+params
    render(detail,row)
    shareLine(detail,()=>location.href)
    const back=el('button','↑ Back to search','back')
@@ -88,6 +89,7 @@ export function explorer({data,filters,extra,defaultId,match,summary,describe,re
    setTimeout(()=>URL.revokeObjectURL(a.href),2000)
  }
  function openLink(){
+   if(!new URLSearchParams(location.hash.slice(1)).has('record'))return
    q.value='';f.selectedIndex=g.selectedIndex=0
    const b=new URLSearchParams(location.hash.slice(1)).get('band')
    if(['1','2','3'].includes(b))f.value=b
